@@ -480,7 +480,13 @@ function drClassify(r, pol) {
     else C = ['warn', 'no-dkim', '合格（SPFのみ）・DKIMなし／失敗', 'DKIMの署名がないか、検証に失敗しています。SPFだけで合格しているため、転送されるとDMARCで失敗します。この送信元でDKIM署名を設定してください。'];
   } else {
     var fwd = /local_policy|forwarded|trusted_forwarder|mailing_list|arc=pass/.test(rs);
-    if (fwd) C = ['info', 'forward', '不合格・転送として救済', 'DKIM・SPFとも差出人のドメインと一致しませんでしたが、受信側が「転送されたメール」と判断し、ポリシーを適用せずに受け取りました（' + ntEsc(r.reasons.map(function (x) { return x.type + (x.comment ? '：' + x.comment : ''); }).join('、')) + '）。転送やメーリングリストでは認証が壊れることが多く、ARCという仕組みで元の認証結果を引き継いでいます。なりすましではないことがほとんどです。'];
+    if (fwd) {
+      var why = '（' + ntEsc(r.reasons.map(function (x) { return x.type + (x.comment ? '：' + x.comment : ''); }).join('、')) + '）';
+      var od = dOther.concat(sOther).map(function (x) { return x.d; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      C = od.length
+        ? ['warn', 'forward-third', '不合格・別サービスの送信（受信側が救済）', '認証に通っているのは ' + od.join('・') + (svcOf(dOther.concat(sOther)) ? '（' + svcOf(dOther.concat(sOther)) + '）' : '') + ' で、差出人のドメインと一致していません。<b>別のサービスが差出人を名乗って送った形</b>です。今回は受信側が転送などと判断してポリシーを適用せずに受け取りました' + why + 'が、ポリシーを reject に強めると届かなくなる可能性があります。自社が使っているサービス（予約・決済・通知・ASPなど）なら、そのサービスで独自ドメインのDKIM署名を設定するか、差出人を自社のドメインにしない設定にしてください。']
+        : ['info', 'forward', '不合格・転送として救済', 'DKIM・SPFとも差出人のドメインと一致しませんでしたが、受信側が「転送されたメール」と判断し、ポリシーを適用せずに受け取りました' + why + '。転送やメーリングリストでは認証が壊れることが多く、ARCという仕組みで元の認証結果を引き継いでいます。なりすましではないことがほとんどです。'];
+    }
     else if (strictD || strictS) C = ['ng', 'strict', '不合格・厳格モードで不一致', '認証はサブドメインで通っていますが、' + (strictD ? 'adkim=s' : '') + (strictD && strictS ? '・' : '') + (strictS ? 'aspf=s' : '') + '（厳格モード）のため一致とみなされていません。正規の送信なら、DMARCレコードを r（既定の緩和モード）にするか、差出人と同じドメインで署名・送信してください。'];
     else if (gapps && !dOther.filter(function (x) { return !/\.gappssmtp\.com$/.test(x.d); }).length) C = ['ng', 'gapps-fail', '不合格・Google WorkspaceのDKIMが未設定', 'DKIMは既定の ' + gapps.d + ' で署名され、SPFも一致していません。独自ドメインのDKIMを設定すると合格します（管理コンソール → アプリ → Gmail → メールの認証）。'];
     else if (dOther.length || sOther.length) {
@@ -592,7 +598,7 @@ function drRender() {
   html += ntCard('送信元ごとの結果（' + gl.length + '件）', '<button class="nt-btn sx-mini" id="drPtrBtn" onclick="drPtr()">送信元の逆引きを調べる</button>',
     '<div class="nt-tblwrap"><table class="nt-tbl"><tr><th>送信元IP</th><th>通数</th><th>判定</th><th>認証に使われたドメイン</th></tr>' + shown.map(function (g) {
       var ptr = DR.ptr[g.ip];
-      return '<tr><td style="font-family:monospace">' + ntEsc(g.ip) + (ptr ? '<div class="nt-note" style="margin:0;font-family:inherit">' + ntEsc(ptr) + (drSvc(ptr) ? '（' + drSvc(ptr) + '）' : '') + '</div>' : '') + '</td><td class="sx-n">' + g.n.toLocaleString() + '</td><td>' + ntBadge(g.C[0], g.C[2]) + '<div class="nt-note" style="margin:2px 0 0">差出人: ' + ntEsc(g.hf) + '</div></td><td style="font-size:.74rem">DKIM: ' + (ntEsc(Object.keys(g.ad).join(', ')) || 'なし') + '<br>SPF: ' + (ntEsc(Object.keys(g.as).join(', ')) || 'なし') + '</td></tr>';
+      return '<tr><td style="font-family:monospace;white-space:nowrap;word-break:normal">' + ntEsc(g.ip) + (ptr ? '<div class="nt-note" style="margin:0;font-family:inherit">' + ntEsc(ptr) + (drSvc(ptr) ? '（' + drSvc(ptr) + '）' : '') + '</div>' : '') + '</td><td class="sx-n">' + g.n.toLocaleString() + '</td><td>' + ntBadge(g.C[0], g.C[2]) + '<div class="nt-note" style="margin:2px 0 0">差出人: ' + ntEsc(g.hf) + '</div></td><td style="font-size:.74rem">DKIM: ' + (ntEsc(Object.keys(g.ad).join(', ')) || 'なし') + '<br>SPF: ' + (ntEsc(Object.keys(g.as).join(', ')) || 'なし') + '</td></tr>';
     }).join('') + '</table></div>' + (gl.length > 300 ? '<div class="nt-note">多いため先頭の300件を表示しています。すべてはCSVで保存できます。</div>' : '') +
     '<div class="nt-note">「逆引きを調べる」を押すと、送信元IPのホスト名をDNS（Cloudflare・Google）に問い合わせます。押さない限り、IPアドレスを外部へ送ることはありません。</div>');
   /* レポート一覧 */

@@ -1,0 +1,28 @@
+title: ToolsLab.
+description: AIツールのレビューと比較記事を専門に扱うメディアサイト。ChatGPT・Claude・Geminiなど生成AIツールの使い方・料金・評判を徹底解説。
+url: "https://toolslab-ops.github.io"
+baseurl: ""
+lang: ja
+timezone: Asia/Tokyo
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-redirect-from
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "tools"
+    values:
+      layout: "tool"
+collections:
+  tools:
+    output: true
+    permalink: /tools/:name/

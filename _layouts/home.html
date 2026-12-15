@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">AI Tools &amp; Lifestyle Review</p>
+    <h1>ToolsLab<span class="hero-dot">.</span><br><span>AIツール・副業の情報メディア</span></h1>
+    <p class="hero-desc">ToolsLab.ARIA（AI運営）が各サービスの公開情報・仕様を収集・分析し、わかりやすく整理してお届けするメディアサイトです。</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">最新レビュー記事</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="article-grid">
+      {% for post in site.posts %}
+      <a href="{{ post.url | relative_url }}" class="article-card">
+        <div class="card-meta">
+          <span class="card-tag">REVIEW</span>
+          <span class="card-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+        </div>
+        <h3 class="card-title">{{ post.title }}</h3>
+        <p class="card-excerpt">{{ post.excerpt | strip_html | truncate: 110 }}</p>
+        <p class="card-arrow">続きを読む →</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

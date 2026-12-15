@@ -1,0 +1,548 @@
+---
+
+
+
+layout: null
+
+
+
+title: "AIツール・副業の情報メディア"
+
+
+
+description: "AIツールのレビューと、ブラウザで即使える無料ツールをお届けするメディアサイト"
+
+
+
+---
+
+
+
+<!DOCTYPE html>
+
+
+
+<html lang="ja">
+
+
+
+<head>
+<meta name="robots" content="noindex,nofollow">
+
+
+
+  <meta charset="UTF-8">
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+  <meta name="google-site-verification" content="6Qwa0FA5N2vR2nP44qoL5Tu5xaOoxwVvAQ-mE9r6MfA" />
+
+
+
+  <title>ToolsLab. — AIツール・副業の情報メディア</title>
+
+
+
+  <meta name="description" content="AIツールのレビューと、ブラウザで即使える無料ツールをお届けするメディアサイトです。">
+
+
+
+  <link rel="canonical" href="https://toolslab.sambleparker.com/">
+
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+
+
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+
+
+
+</head>
+
+
+
+<body>
+
+
+
+
+
+
+
+<!-- HEADER -->
+
+
+
+<header class="site-header">
+
+
+
+  <div class="hdr-inner">
+
+
+
+    <a href="{{ '/' | relative_url }}" class="logo">
+
+
+
+      <span class="logo-badge">✳</span>
+
+
+
+      <span>ToolsLab<span class="logo-dot">.</span></span>
+
+
+
+    </a>
+
+
+
+    <nav class="site-nav">
+
+
+
+      <a href="{{ '/' | relative_url }}" class="active">レビュー</a>
+
+
+
+      <a href="#tools">ツール</a>
+
+
+
+    </nav>
+
+
+
+  </div>
+
+
+
+</header>
+
+
+
+
+
+
+
+<!-- HERO -->
+
+
+
+<section class="hero">
+
+
+
+  <div style="max-width:1160px;margin:0 auto;padding:0 24px;">
+
+
+
+    <p class="hero-eyebrow">AIツール・副業の情報メディア</p>
+
+
+
+    <h1>ToolsLab<span class="dot">.</span></h1>
+
+
+
+    <p class="hero-desc">AIツールのレビューと、ブラウザで即使える無料ツールをお届けするメディアサイトです。</p>
+
+
+
+    <div class="cta-row">
+
+
+
+      <a href="#articles" class="btn-outline" onclick="closeTool()">📖 記事を読む</a>
+
+
+
+      <a href="#tools" class="btn-primary">🔧 ツールを使う</a>
+
+
+
+    </div>
+
+
+
+  </div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- STATS BAR -->
+
+
+
+<div class="stats-bar">
+
+
+
+  <div class="stats-inner">
+
+
+
+    <div class="stat-item"><div class="stat-num" id="statReviewCount">—</div><div class="stat-label">レビュー記事</div></div>
+
+
+
+    <div class="stat-item"><div class="stat-num" id="statToolCount">—</div><div class="stat-label">無料ツール</div></div>
+
+
+
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">登録不要・無料</div></div>
+
+
+
+  </div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- MAIN -->
+
+
+
+<div class="main-wrap" id="articles">
+
+
+
+
+
+
+
+  <!-- LEFT: articles + tool bubble -->
+
+
+
+  <main id="contentPanel">
+
+
+
+    <div id="articlesView">
+      <div class="section-hdr">
+        <h2>レビュー記事一覧</h2>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="ai-tools">🤖 AIツール</button>
+        <button class="filter-btn" data-filter="side-job">💰 副業・フリーランス</button>
+        <button class="filter-btn" data-filter="tax">📊 税務・確定申告</button>
+        <button class="filter-btn" data-filter="hardware">💻 PC・機材</button>
+      </div>
+      <div id="articleCountBar" style="font-size:.75rem;color:var(--muted);padding:4px 2px 10px;min-height:1.4em;"></div>
+      <div class="articles-grid" id="articlesGrid">
+        {% for post in site.posts %}
+        {% if post.url contains 'kakuteishinkoku' or post.url contains 'moneyforward' %}{% assign sec = 'tax' %}{% elsif post.url contains 'minisforum' or post.url contains 'gmktec' or post.url contains 'sourcenext' %}{% assign sec = 'hardware' %}{% elsif post.url contains 'workship' or post.url contains 'crowdsourcing' or post.url contains 'crowdworks' or post.url contains 'zaitaku' or post.url contains 'note-fukugyou' or post.url contains 'programming-fukugyou' or post.url contains 'ai-tool-fukugyou' or post.url contains 'miraifu' %}{% assign sec = 'side-job' %}{% else %}{% assign sec = 'ai-tools' %}{% endif %}
+        <a href="{{ post.url | relative_url }}" class="article-card" data-section="{{ sec }}">
+          {% if post.image %}<img class="card-thumb" src="{{ post.image | relative_url }}" alt="" loading="lazy">{% endif %}
+          <div class="card-meta">
+            <span class="card-tag">REVIEW</span>
+            <span class="card-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+          </div>
+          <h3 class="card-title">{{ post.title }}</h3>
+          <p class="card-excerpt">{{ post.excerpt | strip_html | truncate: 100 }}</p>
+          <p class="card-arrow">続きを読む →</p>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+
+
+    <div class="tool-bubble-wrap" id="toolBubble">
+
+
+
+      <div class="bubble-tool-header">
+
+
+
+        <span class="bubble-tool-icon" id="bubbleIcon"></span>
+
+
+
+        <div>
+
+
+
+          <div class="bubble-tool-name" id="bubbleName"></div>
+
+
+
+          <div class="bubble-tool-desc" id="bubbleDesc"></div>
+
+
+
+        </div>
+
+
+
+        <button class="bubble-close" onclick="closeTool()">✕</button>
+
+
+
+      </div>
+
+
+
+      <div class="bubble-tool-body" id="bubbleBody"></div>
+
+
+
+      <div class="contextual-ads" id="contextualAds" style="display:none"></div>
+
+
+
+    </div>
+
+
+
+  </main>
+
+
+
+
+
+
+
+  <!-- RIGHT: tool sidebar (identical design to /tools/) -->
+
+
+
+  <aside class="home-tool-sidebar" id="tools">
+
+
+
+    <div class="sidebar-title-bar">
+
+
+
+      <span>🔧 無料ツール</span><a class="sidebar-all-link" href="{{ '/tools/' | relative_url }}">一覧ページ →</a>
+
+
+
+    </div>
+
+
+
+    <div class="sidebar-filter-wrap">
+
+
+
+      <div class="sidebar-filter-bar" id="homeFilterBar">
+
+
+
+        <button class="filter-btn active" data-filter="all">🗂 すべて</button>
+
+
+
+        <button class="filter-btn" data-filter="global">🌐 グローバル</button>
+
+
+
+        <button class="filter-btn" data-filter="money">💰 お金</button>
+
+
+
+        <button class="filter-btn" data-filter="datetime">📅 日時</button>
+
+
+
+        <button class="filter-btn" data-filter="text">📝 テキスト</button>
+
+
+
+        <button class="filter-btn" data-filter="design">🎨 デザイン</button>
+
+
+
+        <button class="filter-btn" data-filter="health">💪 健康</button>
+
+
+
+        <button class="filter-btn" data-filter="network">📡 ネットワーク</button>
+
+
+
+        <button class="filter-btn" data-filter="fun">🔮 エンタメ</button>
+
+
+
+      </div>
+
+
+
+    </div>
+
+
+
+    <div id="toolCountBar" style="font-size:.75rem;color:var(--muted);padding:4px 2px 8px;min-height:1.4em;"></div>
+    <div class="sidebar-tool-list" id="homeToolList"></div>
+
+
+
+    
+
+
+
+  </aside>
+<div class="sheet-overlay" id="sheetOverlay" onclick="closeTool()"></div>
+<div class="mobile-sheet" id="mobileSheet">
+  <div class="sheet-handle"></div>
+  <div class="bubble-tool-header" id="sheetHeader">
+    <span class="bubble-tool-icon" id="sheetIcon"></span>
+    <div>
+      <div class="bubble-tool-name" id="sheetName"></div>
+      <div class="bubble-tool-desc" id="sheetDesc"></div>
+    </div>
+    <button class="bubble-close" onclick="closeTool()">✕</button>
+  </div>
+  <div class="bubble-tool-body" id="sheetBody"></div>
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- FOOTER -->
+
+
+
+<footer class="site-footer">
+
+
+
+  <div class="footer-inner">
+
+
+
+    <a href="{{ '/' | relative_url }}" class="footer-logo">
+
+
+
+      <span class="logo-badge" style="font-size:.6rem;padding:2px 6px;">✳</span>
+
+
+
+      ToolsLab. <span style="font-weight:400;font-size:.8rem;opacity:.5;margin-left:6px;">by sambleparker</span>
+
+
+
+    </a>
+
+
+
+    <nav class="footer-nav">
+
+
+
+      <a href="{{ '/' | relative_url }}">レビュー一覧</a>
+
+
+
+      <a href="{{ '/tools/' | relative_url }}">ツール一覧</a>
+
+
+
+      <a href="https://note.com/tools_aria" target="_blank" rel="noopener">デジタル製品（note）</a>
+
+
+
+    </nav>
+
+
+
+  </div>
+
+
+
+  <p class="footer-copy">本サイトはアフィリエイト広告を利用しています &nbsp;|&nbsp; Operated by <strong style="color:rgba(255,255,255,.7)">ToolsLab.ARIA</strong> &nbsp;|&nbsp; Copyright &copy; 2026 ToolsLab.ARIA. All Rights Reserved.</p>
+
+
+
+</footer>
+
+
+
+
+
+
+
+<script src="{{ '/assets/js/tools-engine.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
+<script src="{{ '/assets/js/tools.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
+<script src="{{ '/assets/js/tools-net.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
+<script src="{{ '/assets/js/tools-sec.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
+
+
+
+<script>
+(function(){
+  var bar = document.getElementById('filterBar');
+  if(!bar) return;
+  var btns = bar.querySelectorAll('.filter-btn');
+  function updateArticleCount(f){
+    var cards = document.querySelectorAll('#articlesGrid .article-card');
+    var total = cards.length;
+    var shown = f === 'all' ? total : Array.from(cards).filter(function(c){ return c.dataset.section === f; }).length;
+    var el = document.getElementById('articleCountBar');
+    if(el) el.textContent = f === 'all' ? '全' + total + '件' : shown + '件 / 全' + total + '件';
+  }
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+      var f = this.dataset.filter;
+      document.querySelectorAll('#articlesGrid .article-card').forEach(function(card){
+        card.style.display = (f === 'all' || card.dataset.section === f) ? '' : 'none';
+      });
+      updateArticleCount(f);
+    });
+  });
+  updateArticleCount('all');
+})();
+</script>
+</body>
+
+
+
+</html>
+
+
+
